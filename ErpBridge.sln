@@ -1,0 +1,101 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2442BA37-D9D5-4D6C-B702-02C0AD2D0662}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Core", "src\ErpBridge.Core\ErpBridge.Core.csproj", "{E431C146-FB59-45C3-B707-4609C588742E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Infrastructure", "src\ErpBridge.Infrastructure\ErpBridge.Infrastructure.csproj", "{8195FB9E-4E4B-45F7-A94B-051AB4CE2249}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Migrations.SqlServer", "src\ErpBridge.Migrations.SqlServer\ErpBridge.Migrations.SqlServer.csproj", "{21EBE9E0-2F3B-4BAE-A79D-FD5C4D28DEDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Migrations.Postgres", "src\ErpBridge.Migrations.Postgres\ErpBridge.Migrations.Postgres.csproj", "{86FB32D9-8D5F-4586-92B2-4AE5A05BD102}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Api", "src\ErpBridge.Api\ErpBridge.Api.csproj", "{4C537CB8-A064-44CF-8037-BA401C713EAA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "mocks", "mocks", "{7A98CE7A-A05A-4EF7-98B7-D5861D4D472A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Mocks.Common", "src\Mocks\ErpBridge.Mocks.Common\ErpBridge.Mocks.Common.csproj", "{746A59B6-FA23-4293-8E56-5D6DDC329538}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Mocks.Store", "src\Mocks\ErpBridge.Mocks.Store\ErpBridge.Mocks.Store.csproj", "{A6A60CBF-C9E3-4E06-BF2B-1DE54F30C271}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Mocks.Shipping", "src\Mocks\ErpBridge.Mocks.Shipping\ErpBridge.Mocks.Shipping.csproj", "{8415B7DB-7446-4C23-896A-5505A8152AA1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.Mocks.Accounting", "src\Mocks\ErpBridge.Mocks.Accounting\ErpBridge.Mocks.Accounting.csproj", "{854D858C-D6B1-4170-B0AD-9C473A616ED6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{51D8EA7F-4C67-4954-858D-7D73089D9F54}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.UnitTests", "tests\ErpBridge.UnitTests\ErpBridge.UnitTests.csproj", "{FACE93F1-EABE-4535-B783-1B022BE725C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ErpBridge.IntegrationTests", "tests\ErpBridge.IntegrationTests\ErpBridge.IntegrationTests.csproj", "{D25E4852-9367-47AB-B4FE-A413183E4F30}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E431C146-FB59-45C3-B707-4609C588742E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E431C146-FB59-45C3-B707-4609C588742E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E431C146-FB59-45C3-B707-4609C588742E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E431C146-FB59-45C3-B707-4609C588742E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8195FB9E-4E4B-45F7-A94B-051AB4CE2249}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8195FB9E-4E4B-45F7-A94B-051AB4CE2249}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8195FB9E-4E4B-45F7-A94B-051AB4CE2249}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8195FB9E-4E4B-45F7-A94B-051AB4CE2249}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21EBE9E0-2F3B-4BAE-A79D-FD5C4D28DEDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21EBE9E0-2F3B-4BAE-A79D-FD5C4D28DEDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21EBE9E0-2F3B-4BAE-A79D-FD5C4D28DEDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21EBE9E0-2F3B-4BAE-A79D-FD5C4D28DEDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86FB32D9-8D5F-4586-92B2-4AE5A05BD102}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86FB32D9-8D5F-4586-92B2-4AE5A05BD102}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86FB32D9-8D5F-4586-92B2-4AE5A05BD102}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86FB32D9-8D5F-4586-92B2-4AE5A05BD102}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C537CB8-A064-44CF-8037-BA401C713EAA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C537CB8-A064-44CF-8037-BA401C713EAA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C537CB8-A064-44CF-8037-BA401C713EAA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C537CB8-A064-44CF-8037-BA401C713EAA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{746A59B6-FA23-4293-8E56-5D6DDC329538}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{746A59B6-FA23-4293-8E56-5D6DDC329538}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{746A59B6-FA23-4293-8E56-5D6DDC329538}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{746A59B6-FA23-4293-8E56-5D6DDC329538}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6A60CBF-C9E3-4E06-BF2B-1DE54F30C271}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6A60CBF-C9E3-4E06-BF2B-1DE54F30C271}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6A60CBF-C9E3-4E06-BF2B-1DE54F30C271}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6A60CBF-C9E3-4E06-BF2B-1DE54F30C271}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8415B7DB-7446-4C23-896A-5505A8152AA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8415B7DB-7446-4C23-896A-5505A8152AA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8415B7DB-7446-4C23-896A-5505A8152AA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8415B7DB-7446-4C23-896A-5505A8152AA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{854D858C-D6B1-4170-B0AD-9C473A616ED6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{854D858C-D6B1-4170-B0AD-9C473A616ED6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{854D858C-D6B1-4170-B0AD-9C473A616ED6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{854D858C-D6B1-4170-B0AD-9C473A616ED6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FACE93F1-EABE-4535-B783-1B022BE725C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FACE93F1-EABE-4535-B783-1B022BE725C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FACE93F1-EABE-4535-B783-1B022BE725C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FACE93F1-EABE-4535-B783-1B022BE725C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D25E4852-9367-47AB-B4FE-A413183E4F30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D25E4852-9367-47AB-B4FE-A413183E4F30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D25E4852-9367-47AB-B4FE-A413183E4F30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D25E4852-9367-47AB-B4FE-A413183E4F30}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E431C146-FB59-45C3-B707-4609C588742E} = {2442BA37-D9D5-4D6C-B702-02C0AD2D0662}
+		{8195FB9E-4E4B-45F7-A94B-051AB4CE2249} = {2442BA37-D9D5-4D6C-B702-02C0AD2D0662}
+		{21EBE9E0-2F3B-4BAE-A79D-FD5C4D28DEDE} = {2442BA37-D9D5-4D6C-B702-02C0AD2D0662}
+		{86FB32D9-8D5F-4586-92B2-4AE5A05BD102} = {2442BA37-D9D5-4D6C-B702-02C0AD2D0662}
+		{4C537CB8-A064-44CF-8037-BA401C713EAA} = {2442BA37-D9D5-4D6C-B702-02C0AD2D0662}
+		{746A59B6-FA23-4293-8E56-5D6DDC329538} = {7A98CE7A-A05A-4EF7-98B7-D5861D4D472A}
+		{A6A60CBF-C9E3-4E06-BF2B-1DE54F30C271} = {7A98CE7A-A05A-4EF7-98B7-D5861D4D472A}
+		{8415B7DB-7446-4C23-896A-5505A8152AA1} = {7A98CE7A-A05A-4EF7-98B7-D5861D4D472A}
+		{854D858C-D6B1-4170-B0AD-9C473A616ED6} = {7A98CE7A-A05A-4EF7-98B7-D5861D4D472A}
+		{FACE93F1-EABE-4535-B783-1B022BE725C1} = {51D8EA7F-4C67-4954-858D-7D73089D9F54}
+		{D25E4852-9367-47AB-B4FE-A413183E4F30} = {51D8EA7F-4C67-4954-858D-7D73089D9F54}
+	EndGlobalSection
+EndGlobal
