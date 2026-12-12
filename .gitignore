@@ -1,0 +1,16 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+*.trx
+node_modules/
+web/portal/dist/
+web/portal/.angular/
+.DS_Store
+*.log
+.env
+artifacts/
