@@ -54,8 +54,8 @@ import { PagerComponent } from '../shared/pager.component';
               <td class="mono">{{ l.entityKey }}</td>
               <td><span class="badge" [class]="cls(l.outcome)">{{ l.outcome }}</span></td>
               <td class="num">{{ l.attempt }}</td><td class="num">{{ dur(l.durationMs) }}</td><td class="num">{{ dur(l.latencyMs) }}</td>
-              <td class="wrap">{{ l.message }}</td>
-              <td class="mono"><a href="" (click)="$event.preventDefault(); filterCorrelation(l.correlationId)">{{ l.correlationId }}</a></td>
+              <td class="wrap msg">{{ l.message }}</td>
+              <td class="mono"><a href="" [title]="l.correlationId" (click)="$event.preventDefault(); filterCorrelation(l.correlationId)">{{ l.correlationId.slice(0, 8) }}</a></td>
             </tr>
           } @empty {
             <tr><td colspan="11" class="empty">No matching entries.</td></tr>
@@ -65,7 +65,7 @@ import { PagerComponent } from '../shared/pager.component';
       @if (result(); as r) { <app-pager [page]="r.page" [pageSize]="r.pageSize" [total]="r.total" (pageChange)="go($event)" /> }
     </div>
   `,
-  styles: [`.auto span { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: 13px; } .auto input { min-width: 0; }`]
+  styles: [`td.msg { min-width: 240px; } .auto span { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: 13px; } .auto input { min-width: 0; }`]
 })
 export class SyncLogComponent {
   private readonly api = inject(ApiService);

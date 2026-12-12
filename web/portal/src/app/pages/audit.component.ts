@@ -9,6 +9,7 @@ import { PagerComponent } from '../shared/pager.component';
 @Component({
   selector: 'app-audit',
   imports: [DatePipe, FormsModule, PagerComponent],
+  styles: [`td.details { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`],
   template: `
     <h1>Audit trail</h1>
     <p class="subtitle">Who did what, and when. Entries are append-only: the application has no way to edit or delete them.</p>
@@ -33,7 +34,7 @@ import { PagerComponent } from '../shared/pager.component';
               <td><strong>{{ a.username }}</strong></td>
               <td><span class="badge" [class]="a.action.includes('Failed') ? 'bad' : a.action.startsWith('Login') ? 'neutral' : 'info'">{{ a.action }}</span></td>
               <td class="mono">{{ a.entityType }}{{ a.entityId ? ' #' + a.entityId : '' }}</td>
-              <td class="wrap mono">{{ a.details }}</td>
+              <td class="details mono" [title]="a.details ?? ''">{{ a.details }}</td>
               <td class="mono">{{ a.ipAddress }}</td>
             </tr>
           } @empty {

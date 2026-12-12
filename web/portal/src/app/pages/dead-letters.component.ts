@@ -40,11 +40,12 @@ import { PagerComponent } from '../shared/pager.component';
           }
         </div>
 
-        <table>
+        <div class="table-scroll">
+        <table [class.compact]="!!detail()">
           <thead>
             <tr>
               @if (auth.canOperate()) { <th><input type="checkbox" [checked]="allChecked()" (change)="toggleAll()" aria-label="Select all open" /></th> }
-              <th>Id</th><th>System</th><th>Type</th><th>Key</th><th>Reason</th><th>Status</th><th class="num">Attempts</th><th class="num">Replays</th><th>Last change</th>
+              <th>Id</th><th>System</th><th class="opt">Type</th><th>Key</th><th>Reason</th><th>Status</th><th class="num">Attempts</th><th class="num">Replays</th><th class="opt">Last change</th>
             </tr>
           </thead>
           <tbody>
@@ -55,17 +56,18 @@ import { PagerComponent } from '../shared/pager.component';
                     <input type="checkbox" [disabled]="d.status !== 'Open'" [checked]="selected().has(d.id)" (change)="toggle(d.id)" [attr.aria-label]="'Select ' + d.id" />
                   </td>
                 }
-                <td class="mono">{{ d.id }}</td><td>{{ d.system }} <small class="muted">{{ d.direction }}</small></td><td>{{ d.messageType }}</td>
+                <td class="mono">{{ d.id }}</td><td>{{ d.system }} <small class="muted">{{ d.direction }}</small></td><td class="opt">{{ d.messageType }}</td>
                 <td class="mono">{{ d.entityKey }}</td><td>{{ d.reason }}</td>
                 <td><span class="badge" [class]="cls(d.status)">{{ d.status }}</span></td>
                 <td class="num">{{ d.attempts }}</td><td class="num">{{ d.replayCount }}</td>
-                <td>{{ d.updatedAt | date: 'MMM d HH:mm:ss' }}</td>
+                <td class="opt">{{ d.updatedAt | date: 'MMM d HH:mm:ss' }}</td>
               </tr>
             } @empty {
               <tr><td colspan="10" class="empty">The queue is empty for this filter.</td></tr>
             }
           </tbody>
         </table>
+        </div>
         @if (result(); as r) { <app-pager [page]="r.page" [pageSize]="r.pageSize" [total]="r.total" (pageChange)="go($event)" /> }
       </div>
 
@@ -101,6 +103,8 @@ import { PagerComponent } from '../shared/pager.component';
     </div>
   `,
   styles: [`
+    .table-scroll { overflow-x: auto; }
+    table.compact .opt { display: none; }
     .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .layout.with-detail { grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); }
     .muted { color: var(--muted); }
