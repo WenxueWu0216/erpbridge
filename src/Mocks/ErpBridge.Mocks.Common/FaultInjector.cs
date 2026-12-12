@@ -93,8 +93,8 @@ public sealed class FaultInjector
     private static void Validate(FaultSettings s)
     {
         foreach (var (name, value) in new[] { ("timeoutRate", s.TimeoutRate), ("errorRate", s.ErrorRate), ("badPayloadRate", s.BadPayloadRate), ("duplicateRate", s.DuplicateRate) })
-            if (value is < 0 or > 1) throw new ArgumentOutOfRangeException(name, $"{name} must be between 0 and 1.");
-        if (s.TimeoutRate + s.ErrorRate > 1) throw new ArgumentException("timeoutRate + errorRate cannot exceed 1.");
-        if (s.TimeoutDelayMs is < 0 or > 120_000) throw new ArgumentOutOfRangeException(nameof(s.TimeoutDelayMs));
+            if (value is < 0 or > 1) throw new ArgumentException($"{name} must be between 0 and 1.", nameof(s));
+        if (s.TimeoutRate + s.ErrorRate > 1) throw new ArgumentException("timeoutRate + errorRate cannot exceed 1.", nameof(s));
+        if (s.TimeoutDelayMs is < 0 or > 120_000) throw new ArgumentException("timeoutDelayMs must be between 0 and 120000.", nameof(s));
     }
 }

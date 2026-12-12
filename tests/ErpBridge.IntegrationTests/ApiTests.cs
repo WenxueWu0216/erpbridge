@@ -37,6 +37,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
 }
 
 [Collection(IntegrationCollection.Name)]
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA1001", Justification = "xUnit disposes the factory through IAsyncLifetime.DisposeAsync.")]
 public sealed class ApiTests : IAsyncLifetime
 {
     private readonly IntegrationFixture _f;
