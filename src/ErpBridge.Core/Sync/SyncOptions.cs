@@ -15,7 +15,7 @@ public sealed class SyncOptions
 
     public int OutboxPollIntervalMs { get; set; } = 250;
     public int OutboxBatchSize { get; set; } = 100;
-    public int OutboxParallelism { get; set; } = 8;
+    public int OutboxParallelism { get; set; } = 32;
 
     /// <summary>Delivery attempts per outbox message before it is dead-lettered.</summary>
     public int MaxAttempts { get; set; } = 5;
