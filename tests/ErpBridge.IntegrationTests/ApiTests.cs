@@ -115,6 +115,17 @@ public sealed class ApiTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Login_attempts_are_rate_limited()
+    {
+        var client = _factory.CreateClient();
+        var statuses = new List<HttpStatusCode>();
+        for (var i = 0; i < 21; i++)
+            statuses.Add((await client.PostAsJsonAsync("/api/auth/login", new LoginRequest("viewer", "guess-" + i))).StatusCode);
+        Assert.All(statuses.Take(20), s => Assert.Equal(HttpStatusCode.Unauthorized, s));
+        Assert.Equal(HttpStatusCode.TooManyRequests, statuses[20]);
+    }
+
+    [Fact]
     public async Task Viewer_can_read_but_cannot_replay()
     {
         var client = await LoginAsync("viewer", "Viewer#2026");

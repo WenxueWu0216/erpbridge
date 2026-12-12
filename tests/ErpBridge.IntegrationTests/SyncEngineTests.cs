@@ -101,6 +101,34 @@ public sealed class SyncEngineTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Good_delivery_closes_an_open_dead_letter_left_by_an_earlier_bad_copy()
+    {
+        var id = (await _f.GenerateStoreOrdersAsync(1)).Single();
+        long dlId;
+        await using (var db = _f.CreateDb())
+        {
+            var earlier = new DeadLetter
+            {
+                Direction = SyncDirection.Inbound, System = ExternalSystem.Store, MessageType = "StoreOrder", EntityKey = id,
+                Payload = "{\"orderId\":\"" + id + "\"}", Reason = DeadLetterReasons.Validation, Error = "Total does not match lines", Attempts = 1,
+                Status = DeadLetterStatus.Open, CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow, CorrelationId = "earlier-bad-copy"
+            };
+            db.DeadLetters.Add(earlier);
+            await db.SaveChangesAsync();
+            dlId = earlier.Id;
+        }
+
+        await PullAllAsync();
+
+        await using var after = _f.CreateDb();
+        Assert.Equal(1, await after.Orders.CountAsync(o => o.ExternalOrderId == id));
+        var letter = await after.DeadLetters.SingleAsync(d => d.Id == dlId);
+        Assert.Equal(DeadLetterStatus.Resolved, letter.Status);
+        Assert.Equal("system", letter.ResolvedBy);
+        Assert.StartsWith("Superseded", letter.ResolutionNote, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Bad_payload_is_dead_lettered_and_replay_recovers_it_once_the_source_is_clean()
     {
         await _f.SetFaultsAsync(ExternalSystem.Store, new FaultSettings { BadPayloadRate = 1.0, Seed = 3 });
