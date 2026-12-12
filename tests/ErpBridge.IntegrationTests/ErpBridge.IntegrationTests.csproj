@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.MsSql" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ErpBridge.Api\ErpBridge.Api.csproj" />
+    <ProjectReference Include="..\..\src\Mocks\ErpBridge.Mocks.Store\ErpBridge.Mocks.Store.csproj" />
+    <ProjectReference Include="..\..\src\Mocks\ErpBridge.Mocks.Shipping\ErpBridge.Mocks.Shipping.csproj" />
+    <ProjectReference Include="..\..\src\Mocks\ErpBridge.Mocks.Accounting\ErpBridge.Mocks.Accounting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>
