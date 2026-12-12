@@ -1,0 +1,99 @@
+# ERPBridge: one command brings up the whole stack.
+#   docker compose up --build
+# Portal: http://localhost:8080   API: http://localhost:5080   Mocks: 5101 (store), 5102 (shipping), 5103 (accounting)
+# For PostgreSQL instead of SQL Server:
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+name: erpbridge
+
+x-dotnet-build: &dotnet-build
+  context: .
+  dockerfile: Dockerfile
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64   # no ARM image exists; Docker Desktop on Apple Silicon runs it under Rosetta
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-ErpBridge#Local2026}
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    ports:
+      - "14333:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  store:
+    build:
+      <<: *dotnet-build
+      args: { PROJECT: src/Mocks/ErpBridge.Mocks.Store/ErpBridge.Mocks.Store.csproj, APP: ErpBridge.Mocks.Store }
+    environment:
+      Store__SeedOrdersOnStartup: ${STORE_SEED_ORDERS:-25}
+      Store__AutoGenerateEveryMs: ${STORE_AUTOGENERATE_MS:-4000}
+      Faults__TimeoutRate: ${DEMO_TIMEOUT_RATE:-0.01}
+      Faults__ErrorRate: ${DEMO_ERROR_RATE:-0.02}
+      Faults__BadPayloadRate: ${DEMO_BAD_PAYLOAD_RATE:-0.02}
+      Faults__DuplicateRate: ${DEMO_DUPLICATE_RATE:-0.01}
+      Faults__TimeoutDelayMs: "3000"
+    ports:
+      - "5101:8080"
+
+  shipping:
+    build:
+      <<: *dotnet-build
+      args: { PROJECT: src/Mocks/ErpBridge.Mocks.Shipping/ErpBridge.Mocks.Shipping.csproj, APP: ErpBridge.Mocks.Shipping }
+    environment:
+      Faults__TimeoutRate: ${DEMO_TIMEOUT_RATE:-0.01}
+      Faults__ErrorRate: ${DEMO_ERROR_RATE:-0.02}
+      Faults__BadPayloadRate: ${DEMO_BAD_PAYLOAD_RATE:-0.02}
+      Faults__TimeoutDelayMs: "3000"
+    ports:
+      - "5102:8080"
+
+  accounting:
+    build:
+      <<: *dotnet-build
+      args: { PROJECT: src/Mocks/ErpBridge.Mocks.Accounting/ErpBridge.Mocks.Accounting.csproj, APP: ErpBridge.Mocks.Accounting }
+    environment:
+      Faults__TimeoutRate: ${DEMO_TIMEOUT_RATE:-0.01}
+      Faults__ErrorRate: ${DEMO_ERROR_RATE:-0.02}
+      Faults__BadPayloadRate: ${DEMO_BAD_PAYLOAD_RATE:-0.02}
+      Faults__TimeoutDelayMs: "3000"
+    ports:
+      - "5103:8080"
+
+  api:
+    build:
+      <<: *dotnet-build
+      args: { PROJECT: src/ErpBridge.Api/ErpBridge.Api.csproj, APP: ErpBridge.Api }
+    depends_on:
+      db: { condition: service_healthy }
+      store: { condition: service_started }
+      shipping: { condition: service_started }
+      accounting: { condition: service_started }
+    environment:
+      Database__Provider: SqlServer
+      Database__ConnectionString: "Server=db,1433;Database=ErpBridge;User Id=sa;Password=${MSSQL_SA_PASSWORD:-ErpBridge#Local2026};TrustServerCertificate=True;Encrypt=False"
+      Auth__SigningKey: ${JWT_SIGNING_KEY:-compose-demo-signing-key-change-me-0123456789}
+      ExternalSystems__StoreBaseUrl: http://store:8080
+      ExternalSystems__ShippingBaseUrl: http://shipping:8080
+      ExternalSystems__AccountingBaseUrl: http://accounting:8080
+      Cors__AllowedOrigins__0: http://localhost:8080
+    ports:
+      - "5080:8080"
+
+  portal:
+    build:
+      context: web/portal
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  sqldata:

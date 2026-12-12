@@ -1,0 +1,27 @@
+# Swap SQL Server for PostgreSQL:
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+services:
+  db:
+    image: postgres:17
+    platform: !reset null
+    environment: !override
+      POSTGRES_USER: erpbridge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ErpBridge#Local2026}
+      POSTGRES_DB: erpbridge
+    ports: !override
+      - "15432:5432"
+    volumes: !override
+      - pgdata:/var/lib/postgresql/data
+    healthcheck: !override
+      test: ["CMD-SHELL", "pg_isready -U erpbridge -d erpbridge"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    environment:
+      Database__Provider: Postgres
+      Database__ConnectionString: "Host=db;Port=5432;Database=erpbridge;Username=erpbridge;Password=${POSTGRES_PASSWORD:-ErpBridge#Local2026}"
+
+volumes:
+  pgdata:

@@ -1,0 +1,192 @@
+{
+  "startedAt": "2026-12-12T20:59:21.545275Z",
+  "finishedAt": "2026-12-12T21:03:38.577039Z",
+  "environment": "Apple M4 (10 cores, 16 GB) laptop; everything in Docker Desktop (8 GB, 10 CPUs) via docker compose; SQL Server 2022 is an amd64 image running under Rosetta emulation",
+  "databaseProvider": "SqlServer",
+  "databaseVersion": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64)",
+  "options": {
+    "orders": 10000,
+    "ratePerSecond": 50,
+    "timeoutRate": 0.03,
+    "errorRate": 0.04,
+    "badPayloadRate": 0.02,
+    "duplicateRate": 0.01,
+    "timeoutDelayMs": 3000,
+    "outageSeconds": 45,
+    "outageAtFraction": 0.4,
+    "tamperDeletes": 10,
+    "tamperDuplicates": 5,
+    "tamperAmounts": 15,
+    "apiUrl": "http://localhost:5080",
+    "storeUrl": "http://localhost:5101",
+    "shippingUrl": "http://localhost:5102",
+    "accountingUrl": "http://localhost:5103",
+    "provider": "SqlServer",
+    "connectionString": "Server=localhost,14333;Database=ErpBridge;User Id=sa;Password=ErpBridge#Local2026;TrustServerCertificate=True;Encrypt=False",
+    "operatorUser": "operator",
+    "operatorPassword": "Operator#2026",
+    "outputDirectory": "docs/results",
+    "drainTimeoutMinutes": 30,
+    "environment": "Apple M4 (10 cores, 16 GB) laptop; everything in Docker Desktop (8 GB, 10 CPUs) via docker compose; SQL Server 2022 is an amd64 image running under Rosetta emulation"
+  },
+  "generationSeconds": 200.0191681,
+  "drainSecondsAfterGeneration": 6.2006254,
+  "replayDrainSeconds": 42.2854565,
+  "ordersGenerated": 10000,
+  "ordersImported": 9996,
+  "ordersCompleted": 9996,
+  "shipmentsDelivered": 9996,
+  "invoicesPosted": 9996,
+  "mockStats": {
+    "store": {
+      "faults.badPayloads": 230,
+      "faults.duplicates": 97,
+      "faults.errors500": 23,
+      "faults.timeouts": 11,
+      "feed.ordersDelivered": 10499,
+      "orders.generated": 10000,
+      "requests": 404
+    },
+    "shipping": {
+      "faults.badPayloads": 196,
+      "faults.errors500": 460,
+      "faults.timeouts": 311,
+      "idempotency.replaysAnswered": 504,
+      "records.created": 9996,
+      "requests": 10975
+    },
+    "accounting": {
+      "faults.badPayloads": 181,
+      "faults.errors500": 396,
+      "faults.outageRejections": 9059,
+      "faults.timeouts": 324,
+      "idempotency.replaysAnswered": 499,
+      "records.created": 9996,
+      "requests": 19968
+    }
+  },
+  "requestsToPartners": 31347,
+  "requestFaultsInjected": 10584,
+  "itemFaultsInjected": 704,
+  "inboundDuplicatesPrevented": 93,
+  "outboundDuplicatesPrevented": 1003,
+  "duplicateRecordsInPartnersBeforeTamper": 0,
+  "duplicateOrdersInErp": 0,
+  "retryAttempts": 9500,
+  "deadLettersCreated": 1655,
+  "deadLettersReplayed": 1654,
+  "deadLettersRecoveredByReplay": 1650,
+  "deadLettersSuperseded": 1,
+  "deadLettersStillOpen": 4,
+  "deadLettersByGroup": [
+    {
+      "system": "Store",
+      "reason": "Validation",
+      "created": 222,
+      "recovered": 217,
+      "superseded": 1,
+      "stillOpen": 4
+    },
+    {
+      "system": "Accounting",
+      "reason": "RetriesExhausted",
+      "created": 1433,
+      "recovered": 1433,
+      "superseded": 0,
+      "stillOpen": 0
+    }
+  ],
+  "stillOpenErrors": [
+    "Store SO-29883534271: Order total 296.15 does not match the sum of its lines 286.15.",
+    "Store SO-29883537270: Line 1: quantity must be positive (was -1). Order total 9.50 does not match the sum of its lines -9.50.",
+    "Store SO-29883537391: Line 1: quantity must be positive (was -3). Order total 1207.70 does not match the sum of its lines 268.70.",
+    "Store SO-29883541239: Order total 435.30 does not match the sum of its lines 425.30."
+  ],
+  "endToEndAll": {
+    "count": 9996,
+    "p50Ms": 1906.6221,
+    "p95Ms": 124185.2495,
+    "p99Ms": 135908.1728,
+    "maxMs": 212162.3079
+  },
+  "endToEndNormalPath": {
+    "count": 8345,
+    "p50Ms": 1449.4368,
+    "p95Ms": 9835.2431,
+    "p99Ms": 18517.4752,
+    "maxMs": 24346.6341
+  },
+  "endToEndAfterDeadLetter": {
+    "count": 1651,
+    "p50Ms": 117369.1007,
+    "p95Ms": 147738.8518,
+    "p99Ms": 196487.7106,
+    "maxMs": 212162.3079
+  },
+  "inboundImport": {
+    "count": 9779,
+    "p50Ms": 1089,
+    "p95Ms": 3907,
+    "p99Ms": 5802,
+    "maxMs": 6588
+  },
+  "outboundShipping": {
+    "count": 9996,
+    "p50Ms": 235,
+    "p95Ms": 1536,
+    "p99Ms": 3620,
+    "maxMs": 17233
+  },
+  "outboundAccounting": {
+    "count": 8563,
+    "p50Ms": 242,
+    "p95Ms": 4154,
+    "p99Ms": 16990,
+    "maxMs": 19401
+  },
+  "injectedByTamper": 45,
+  "organicGaps": 4,
+  "organicGapList": [
+    {
+      "system": "Store",
+      "key": "SO-29883534271",
+      "type": "MissingInErp"
+    },
+    {
+      "system": "Store",
+      "key": "SO-29883537270",
+      "type": "MissingInErp"
+    },
+    {
+      "system": "Store",
+      "key": "SO-29883537391",
+      "type": "MissingInErp"
+    },
+    {
+      "system": "Store",
+      "key": "SO-29883541239",
+      "type": "MissingInErp"
+    }
+  ],
+  "expectedMismatches": 49,
+  "mismatchesFound": 49,
+  "mismatchesMatched": 49,
+  "missed": [],
+  "unexpected": [],
+  "foundByType": {
+    "MissingInErp": 4,
+    "Duplicate": 10,
+    "MissingInExternal": 20,
+    "AmountMismatch": 15
+  },
+  "expectedByType": {
+    "MissingInErp": 4,
+    "MissingInExternal": 20,
+    "Duplicate": 10,
+    "AmountMismatch": 15
+  },
+  "reconciliationRunIds": [
+    1
+  ],
+  "reconciliationSeconds": 4.4129709
+}
